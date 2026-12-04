@@ -43,7 +43,7 @@ The format supports the following data types:
 - Integers are defined as a sequence of digits (`0-9`).
 - Integers may be suffixed with `h` to be interpreted as hexadecimal (`0-9`, `a-f`, `A-F`).
 - Integers may be suffixed with `b` to be interpreted as binary (`0-1`).
-- Integers may contain underscores (`_`) for better readability.
+- Integers may contain, but not start or end with, underscores (`_`) for better readability.
 - Decimal integers may be prefixed with `+` and `-` to indicate sign.
 - Example: `value = 5`
 - Example: `hexValue = FA8h`
@@ -93,6 +93,7 @@ The format supports the following data types:
 - Example: `scientificFloat = 1.534E3f`
 - Example: `wholeFloat = 1f`
 - Example: `wholeFloat = 5.f`
+- Example: `fractFloat = .5f`
 - Example: `negativeFloat = -2.56e-4f`
 
 ### Array of Subsections
@@ -118,7 +119,7 @@ As mentioned above, it is to be handled like any other subsection - that means n
 [MySection]
 myInteger = 5
 myString = "My String"
-myArray = [5, +6, -10]
+myArray = [5, +6, -10, 2Bh, 0101b]
 myBool = false
 
 # A comment
@@ -142,18 +143,19 @@ helloString = "\x48\x65\x6C\x6c\x6f\x21"
 topLevelValue = 4            | Key-value pairs must be part of a (sub-)section.
 
 [My-Section]                 | Invalid character in section name.
-myFloat = 1.5                | Should always end with f.
-myBool = True                | Should not be capitalized.
+myFloat = 1.5                | Floats should always end with 'f'.
+myBool = True                | Boolean values should not be capitalized.
 myArray = [5, "Hi"]          | Arrays may only contain one datatype at a time.
 myArray2 = [[5, 6], 1]       | Arrays may only have one dimension.
-myString = 'Hello'           | Strings may only be encapsulated by ".
+myString = 'Hello'           | Strings may only be encapsulated by double-quotes.
 my-value = 5                 | Invalid character in key.
 negativeHex = -645h          | Only decimal integers may have a sign.
+dec = _473                   | Integers may not start or end with '_'.
 
 [MyOtherSection.Subsection]  | "MyOtherSection" has not been defined before.
 myValue = 16 # a comment     | Inline comments are not allowed.
 myArray = [5, 9,]            | Arrays may not end on a comma.
-abc =                        | Keys may not contain empty values-
+abc =                        | Keys may not contain empty values.
 
 [ MyOtherSection]            | White-spaces are not allowed during section declaration.
 myArray = [                  | Values may not span over multiple lines.
