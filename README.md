@@ -43,7 +43,7 @@ The format supports the following data types:
 - Integers are defined as a sequence of digits (`0-9`).
 - Integers may be suffixed with `h` to be interpreted as hexadecimal (`0-9`, `a-f`, `A-F`).
 - Integers may be suffixed with `b` to be interpreted as binary (`0-1`).
-- Integers may contain underscores (`_`) for better readability..
+- Integers may contain underscores (`_`) for better readability.
 - Decimal integers may be prefixed with `+` and `-` to indicate sign.
 - Example: `value = 5`
 - Example: `hexValue = FA8h`
