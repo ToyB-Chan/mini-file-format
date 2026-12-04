@@ -22,32 +22,34 @@ Below are the concrete rules governing sections, keys, values, and supported dat
 - All (sub-) sections must be explicitly defined before used elsewhere.
 - All (sub-) sections may only be defined once.
 - (Sub-) sections can be empty.
-- Keys within (sub-) sections use `key = value` syntax and are seperated by new-lines.
+- Keys within (sub-) sections use `key = value` syntax and are separated by new-lines.
 - Keys within (sub-) sections may only be defined once.
 - Key and (sub-) section names may only contain `a-z`, `A-Z`, `0-9`, and `_`.
 - Values may never reach over multiple lines.
 - Empty keys (i.e., keys without values) are not allowed.
-- Whitespaces are ignored as long as they don't split up names or values.
-- Whitespaces are not allowed during (sub-) section declaration.
+- White-spaces are ignored as long as they don't split up names or values.
+- White-spaces are not allowed during (sub-) section declaration.
 - Empty lines are ignored.
 - Comments are denoted by `#` and may only appear on separate lines.
 - Cases are sensitive (for both names and values), except where otherwise noted.
 - The underlying size of any type is application specific.
-- The parsing behavior of an illformed file is undefined.
+- The parsing behavior of an ill-formed file is undefined.
 
 ## Supported Data Types
 
 The format supports the following data types:
 
 ### Integer
-- Defined as a sequence of digits (`0-9`).
-- May be suffixed with `h` to be interpreted as hexadecimal (`0-9`, `a-f`, `A-F`).
-- May be suffixed with `b` to be interpreted as binary (`0-1`).
-- May contain underscores (`_`) for better readability.
+- Integers are defined as a sequence of digits (`0-9`).
+- Integers may be suffixed with `h` to be interpreted as hexadecimal (`0-9`, `a-f`, `A-F`).
+- Integers may be suffixed with `b` to be interpreted as binary (`0-1`).
+- Integers may contain underscores (`_`) for better readability..
+- Decimal integers may be prefixed with `+` and `-` to indicate sign.
 - Example: `value = 5`
 - Example: `hexValue = FA8h`
 - Example: `binValue = 0010010b`
 - Example: `anotherDec = 1_000_375`
+- Example: `negative = -523`
 
 ### String
 - Strings are enclosed in double quotes (`""`).
@@ -69,12 +71,11 @@ The format supports the following data types:
 
 ### Array
 - Arrays are enclosed in square brackets (`[]`) and contain comma-separated values.
-- Arrays may contain whitespaces, as long as they don't split up values.
+- Arrays may contain white-spaces, as long as they don't split up values.
 - Arrays may not end on a comma.
 - Arrays may only contain one datatype at a time.
-- Arrays may only have one dimenstion.
-- Arrays may be of any positive length.
-- Arrays may be empty.
+- Arrays may only have one dimension.
+- Arrays may be empty or of any positive length.
 - Example: `array = [5, 6, 10]`
 - Example: `emptyArray = []`
 
@@ -86,14 +87,16 @@ The format supports the following data types:
 - Floating-point numbers use `.` for decimal notation or `e`/`E` for scientific notation.
 - Floats always end with `f`.
 - Floats may also be whole numbers without a decimal point.
+- Floats as well as the scientific notation exponent may be prefixed with `+` and `-` to indicate sign.
 - Example: `anotherValue = 1.065f`
 - Example: `thisToo = 1e18f`
 - Example: `scientificFloat = 1.534E3f`
 - Example: `wholeFloat = 1f`
 - Example: `wholeFloat = 5.f`
+- Example: `negativeFloat = -2.56e-4f`
 
 ### Array of Subsections
-Arrays of subsections are implicty realizable by naming subsections and do not need specific parsing rules.
+Arrays of subsections are implicitly realizable by naming subsections and do not need specific parsing rules.
 We recommend using something alike the following structure:
 ```text
 [Database]
@@ -108,20 +111,20 @@ Age = 36
 Name = "Emily Johnson"
 Age = 24
 ```
-As mentioned above, it is to be handled like any other subsection - that means not starting at index 0 or having discontinuous indicies do _not_ make the file illformed.
+As mentioned above, it is to be handled like any other subsection - that means not starting at index 0 or having discontinuous indices do _not_ make the file ill-formed.
 
 ## Example Structure
 ```text
 [MySection]
 myInteger = 5
 myString = "My String"
-myArray = [5, 6, 10]
+myArray = [5, +6, -10]
 myBool = false
 
 # A comment
 [MySection.MySubsection]
 myFloat = 1.065f
-myFloat2 = 1e18f
+myFloat2 = 1e+18f
 hexValue = FA8h
 
 [MySection.MySubsection.AnotherSubsection]
@@ -136,6 +139,8 @@ helloString = "\x48\x65\x6C\x6c\x6f\x21"
 
 ## What not to do
 ```text
+topLevelValue = 4            | Key-value pairs must be part of a (sub-)section.
+
 [My-Section]                 | Invalid character in section name.
 myFloat = 1.5                | Should always end with f.
 myBool = True                | Should not be capitalized.
@@ -143,13 +148,14 @@ myArray = [5, "Hi"]          | Arrays may only contain one datatype at a time.
 myArray2 = [[5, 6], 1]       | Arrays may only have one dimension.
 myString = 'Hello'           | Strings may only be encapsulated by ".
 my-value = 5                 | Invalid character in key.
+negativeHex = -645h          | Only decimal integers may have a sign.
 
 [MyOtherSection.Subsection]  | "MyOtherSection" has not been defined before.
 myValue = 16 # a comment     | Inline comments are not allowed.
 myArray = [5, 9,]            | Arrays may not end on a comma.
 abc =                        | Keys may not contain empty values-
 
-[ MyOtherSection]            | Whitespaces are not allowed during section declaration.
+[ MyOtherSection]            | White-spaces are not allowed during section declaration.
 myArray = [                  | Values may not span over multiple lines.
             [5, 7],
             [9, 2]
