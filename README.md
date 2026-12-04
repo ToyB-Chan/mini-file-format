@@ -58,6 +58,7 @@ The format supports the following data types:
   - `\t` for a tab
   - `\r` for carriage return
   - `\\` for a backslash
+  - `\xNN` where `N` is interpreted as hexadecimal (`0-9`, `a-f`, `A-F`) for a raw byte.
 - Strings may be empty.
 - Example: `string = "My string"`
 - Example: `string = "Line 1\nLine 2"`
@@ -128,6 +129,9 @@ binValue = 0010010b
 
 # Another comment
 anotherDec = 1_000_375
+
+# Translates to "Hello!"
+helloString = "\x48\x65\x6C\x6c\x6f\x21"
 ```
 
 ## What not to do
